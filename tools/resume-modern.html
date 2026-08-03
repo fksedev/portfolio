@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faizan Khaliq — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0b1220;
+      --ink-soft: #1e293b;
+      --muted: #5b667a;
+      --line: #e2e8f0;
+      --sky: #0ea5e9;
+      --sky-deep: #0284c7;
+      --sky-soft: #e0f2fe;
+      --side: #0b1628;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      padding: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 74mm minmax(0, 1fr);
+      grid-template-rows: 297mm;
+      overflow: hidden;
+      /* Full-height dual background so sidebar never ends early */
+      background:
+        linear-gradient(180deg, #09131f 0%, #0f2440 45%, #0a1a30 100%) 0 0 / 74mm 100% no-repeat,
+        radial-gradient(ellipse 80% 40% at 100% 0%, rgba(14,165,233,0.08), transparent 55%) 74mm 0 / calc(100% - 74mm) 100% no-repeat,
+        #ffffff;
+    }
+
+    /* ── Sidebar full-bleed left ───────────────────── */
+    .sidebar {
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6mm 5.5mm 7.5mm 5.5mm;
+      height: 297mm;
+      min-height: 297mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .sidebar::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 1.2px;
+      background: linear-gradient(180deg, transparent, rgba(56,189,248,0.45), transparent);
+    }
+
+    .avatar-wrap {
+      width: 26mm;
+      height: 26mm;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(140deg, #38bdf8, #0284c7 55%, transparent);
+      margin: 0 auto 1.8mm;
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #0b1628;
+      display: block;
+    }
+    .side-name {
+      font-family: Outfit, sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .side-role {
+      text-align: center;
+      font-size: 7.8px;
+      color: #7dd3fc;
+      margin-top: 1.1mm;
+      font-weight: 500;
+      line-height: 1.28;
+    }
+    .side-badge {
+      display: block;
+      width: fit-content;
+      margin: 1.8mm auto 0;
+      padding: 0.8mm 2.2mm;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 6.3px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .side-top {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .side-block {
+      margin-top: 0;
+      flex: 0 0 auto;
+    }
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      justify-content: flex-start;
+      gap: 4.5mm;
+      margin-top: 3.5mm;
+      min-height: 0;
+      padding-bottom: 0;
+    }
+    .side-stack > .side-block:last-child {
+      flex: 0 0 auto;
+      margin-top: 0;
+      padding-bottom: 0;
+    }
+    .side-title {
+      font-family: Outfit, sans-serif;
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 1.6mm;
+      display: flex;
+      align-items: center;
+      gap: 1.2mm;
+    }
+    .side-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(125, 211, 252, 0.22);
+    }
+
+    .contact-list { list-style: none; display: grid; gap: 1.8mm; }
+    .contact-list li {
+      font-size: 7.1px;
+      line-height: 1.3;
+      color: #dbe7f3;
+      word-break: break-word;
+    }
+    .contact-list strong {
+      display: block;
+      color: #8fa3b8;
+      font-size: 5.9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.35mm;
+    }
+    .contact-list li.profiles-links {
+      line-height: 1.5;
+    }
+    .contact-list li.profiles-links strong {
+      margin-bottom: 0.8mm;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8mm;
+    }
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 1.5mm;
+      padding: 1.9mm 1mm;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-family: Outfit, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1;
+    }
+    .stat span {
+      display: block;
+      margin-top: 0.9mm;
+      font-size: 5.7px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .skill-group { margin-bottom: 2.4mm; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group h4 {
+      font-size: 6.2px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 1.1mm;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+    .chip {
+      font-size: 6.2px;
+      font-weight: 500;
+      color: #e8f1fa;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      padding: 0.75mm 1.5mm;
+      line-height: 1.15;
+    }
+
+    .side-list { list-style: none; display: grid; gap: 1.5mm; }
+    .side-list li {
+      font-size: 6.9px;
+      line-height: 1.28;
+      color: #d2dce8;
+      padding-left: 2.4mm;
+      position: relative;
+    }
+    .side-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.3mm;
+      width: 1.1mm;
+      height: 1.1mm;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2px;
+      padding: 0.8mm 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .lang-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .lang-row b { color: #f8fafc; font-weight: 700; }
+    .lang-row span { color: #94a3b8; font-size: 6.6px; }
+
+    .lang-inline {
+      font-size: 7.3px;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    .lang-inline strong { color: #f8fafc; font-weight: 700; }
+    .lang-inline span { color: #94a3b8; }
+
+    /* ── Main full-bleed right ─────────────────────── */
+    .main {
+      padding: 7.5mm 7.5mm 7mm 7mm;
+      height: 297mm;
+      min-height: 297mm;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .main-header {
+      margin-bottom: 0;
+      padding-bottom: 3mm;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .main-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 28mm;
+      height: 2.2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--sky-deep), var(--sky));
+    }
+    .main h1 {
+      font-family: Outfit, sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .headline {
+      margin-top: 1.6mm;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .tagline {
+      margin-top: 1.6mm;
+      font-size: 8.2px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .main-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0;
+      min-height: 0;
+      padding-top: 3.2mm;
+    }
+    .section { margin-top: 0; flex-shrink: 0; }
+    .section-title {
+      font-family: Outfit, sans-serif;
+      font-size: 8.6px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+      margin-bottom: 2mm;
+    }
+    .section-title::before {
+      content: "";
+      width: 2mm;
+      height: 2mm;
+      border-radius: 0.4px;
+      background: var(--sky);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .summary {
+      font-size: 8px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      text-align: justify;
+    }
+
+    .hire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.8mm;
+    }
+    .hire-item {
+      font-size: 7.4px;
+      line-height: 1.3;
+      color: var(--ink-soft);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 1.4mm;
+      padding: 2mm 2mm;
+      font-weight: 600;
+    }
+
+    .job {
+      position: relative;
+      padding-left: 3.2mm;
+      margin-bottom: 3mm;
+    }
+    .job:last-child { margin-bottom: 0; }
+    .job::before {
+      content: "";
+      position: absolute;
+      left: 0.5mm;
+      top: 2.4mm;
+      bottom: -2mm;
+      width: 1px;
+      background: var(--line);
+    }
+    .job:last-child::before { display: none; }
+    .job::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.3mm;
+      width: 2mm;
+      height: 2mm;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.3px solid var(--sky);
+    }
+    .job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2mm;
+    }
+    .job-title {
+      font-size: 8.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .job-date {
+      font-size: 6.8px;
+      font-weight: 700;
+      color: var(--sky-deep);
+      white-space: nowrap;
+      background: var(--sky-soft);
+      padding: 0.5mm 1.5mm;
+      border-radius: 999px;
+    }
+    .job-company {
+      font-size: 7.4px;
+      color: var(--muted);
+      margin: 0.5mm 0 1mm;
+      font-weight: 500;
+    }
+    .job ul {
+      padding-left: 2.8mm;
+      display: grid;
+      gap: 0.7mm;
+    }
+    .job li {
+      font-size: 7.5px;
+      line-height: 1.38;
+      color: var(--ink-soft);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4mm 3mm;
+    }
+    .project {
+      border-left: 2px solid var(--sky);
+      padding: 1.2mm 0 1.2mm 2.4mm;
+      background: linear-gradient(90deg, rgba(14,165,233,0.05), transparent 80%);
+    }
+    .project h3 {
+      font-size: 8.2px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .project .tags {
+      font-size: 6.5px;
+      font-weight: 700;
+      color: var(--sky-deep);
+      margin: 0.5mm 0 0.6mm;
+    }
+    .project p {
+      font-size: 7.3px;
+      line-height: 1.38;
+      color: var(--ink-soft);
+    }
+
+    .more-apps {
+      margin-top: 2.2mm;
+      font-size: 7.2px;
+      line-height: 1.4;
+      color: var(--muted);
+      padding: 2mm 2.4mm;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 1.5mm;
+    }
+    .more-apps strong { color: var(--ink-soft); font-weight: 700; }
+
+    .domains {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 1.6mm;
+    }
+    .domain {
+      font-size: 7.1px;
+      line-height: 1.25;
+      text-align: center;
+      font-weight: 600;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: 1.3mm;
+      padding: 2mm 1.2mm;
+      background: #fff;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8mm 2.5mm;
+    }
+    .value-item {
+      font-size: 7.4px;
+      line-height: 1.35;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 1.3mm;
+    }
+    .value-item::before {
+      content: "✓";
+      color: var(--sky-deep);
+      font-weight: 800;
+      font-size: 7.5px;
+      flex-shrink: 0;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2mm;
+      padding: 2.4mm 2.6mm;
+      border: 1px solid var(--line);
+      border-radius: 1.6mm;
+      background: #f8fafc;
+    }
+    .edu-row h3 { font-size: 8.2px; font-weight: 700; }
+    .edu-row p {
+      font-size: 7.2px;
+      color: var(--muted);
+      margin-top: 0.5mm;
+    }
+    .edu-row .meta {
+      font-size: 7.4px;
+      font-weight: 800;
+      color: var(--sky-deep);
+      white-space: nowrap;
+    }
+
+    .cta {
+      margin-top: 0;
+      padding: 2.8mm 3mm;
+      border-radius: 1.8mm;
+      background: linear-gradient(135deg, #09131f, #123056);
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+    .cta p {
+      font-size: 7.5px;
+      line-height: 1.35;
+      color: #cbd5e1;
+    }
+    .cta strong {
+      display: block;
+      color: #fff;
+      font-weight: 800;
+      font-size: 8.5px;
+      margin-bottom: 0.5mm;
+      font-family: Outfit, sans-serif;
+    }
+    .cta a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 7.6px;
+      white-space: nowrap;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 1.6mm 2.5mm;
+      border-radius: 999px;
+    }
+
+    @media print {
+      html, body, .page, .sidebar, .main {
+        width: auto;
+        height: 297mm;
+        min-height: 297mm;
+      }
+      html, body {
+        width: 210mm;
+      }
+      .page {
+        width: 210mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="side-top">
+        <div class="avatar-wrap">
+          <img class="avatar" src="file:///Users/faizankhaliq/Documents/Github/portfolio/images/profile.jpeg" alt="Faizan Khaliq" />
+        </div>
+        <div class="side-name">Faizan Khaliq</div>
+        <div class="side-role">Senior Flutter Mobile<br/>App Developer</div>
+        <span class="side-badge">Available for hire</span>
+      </div>
+
+      <div class="side-stack">
+      <div class="side-block">
+        <div class="side-title">Contact</div>
+        <ul class="contact-list">
+          <li><strong>Email</strong><a href="mailto:fksedev@gmail.com">fksedev@gmail.com</a></li>
+          <li><strong>Phone</strong>+92 316 588 9996</li>
+          <li><strong>Location</strong>Rawalpindi, Pakistan · Remote</li>
+          <li><strong>Portfolio</strong>fksedev.github.io/portfolio</li>
+          <li class="profiles-links"><strong>Profiles</strong>
+            Upwork: https://www.upwork.com/freelancers/~0139bf00dbe34dcc1f<br/>
+            LinkedIn: https://www.linkedin.com/in/faizan-khaliq-068031130<br/>
+            GitHub: https://github.com/fksedev<br/>
+            Freelancer: https://www.freelancer.com/u/fksedevops
+          </li>
+        </ul>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">At a Glance</div>
+        <div class="stat-grid">
+          <div class="stat"><b>8+</b><span>Years Exp</span></div>
+          <div class="stat"><b>30+</b><span>Apps Live</span></div>
+          <div class="stat"><b>iOS</b><span>+ Android</span></div>
+          <div class="stat"><b>Remote</b><span>Worldwide</span></div>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">Core Skills</div>
+        <div class="skill-group">
+          <h4>Flutter</h4>
+          <div class="chips">
+            <span class="chip">Flutter</span>
+            <span class="chip">Dart</span>
+            <span class="chip">Bloc</span>
+            <span class="chip">Riverpod</span>
+            <span class="chip">Provider</span>
+            <span class="chip">GetX</span>
+            <span class="chip">Clean Arch</span>
+            <span class="chip">Animations</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Backend</h4>
+          <div class="chips">
+            <span class="chip">Firebase</span>
+            <span class="chip">Auth</span>
+            <span class="chip">Firestore</span>
+            <span class="chip">FCM</span>
+            <span class="chip">Cloud Fn</span>
+            <span class="chip">Crashlytics</span>
+            <span class="chip">REST</span>
+            <span class="chip">Dio</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Integrations</h4>
+          <div class="chips">
+            <span class="chip">Stripe</span>
+            <span class="chip">IAP</span>
+            <span class="chip">Maps</span>
+            <span class="chip">Geo</span>
+            <span class="chip">Social Login</span>
+            <span class="chip">Chat / Push</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Delivery</h4>
+          <div class="chips">
+            <span class="chip">App Store</span>
+            <span class="chip">Play Store</span>
+            <span class="chip">CI/CD</span>
+            <span class="chip">Support</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">Tools</div>
+        <div class="chips">
+          <span class="chip">VS Code</span>
+          <span class="chip">Android Studio</span>
+          <span class="chip">Xcode</span>
+          <span class="chip">Git</span>
+          <span class="chip">Figma</span>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">Strengths</div>
+        <ul class="side-list">
+          <li>End-to-end ownership (idea → store)</li>
+          <li>Clean, scalable architecture</li>
+          <li>Firebase &amp; REST backends</li>
+          <li>Clear client communication</li>
+          <li>Production QA &amp; store-ready builds</li>
+        </ul>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">Languages</div>
+        <p class="lang-inline"><strong>English</strong> <span>Fluent</span>  ·  <strong>Urdu</strong> <span>Native</span></p>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <h1>Faizan Khaliq</h1>
+        <p class="headline">Senior Flutter Developer for production iOS &amp; Android apps</p>
+        <p class="tagline">
+          Transforming product ideas into high-performance Flutter applications — fast to launch,
+          easy to scale, and built for long-term growth without costly rewrites.
+        </p>
+      </header>
+
+      <div class="main-body">
+      <section class="section">
+        <h2 class="section-title">Professional Profile</h2>
+        <p class="summary">
+          Senior Flutter &amp; Android engineer with <strong>8+ years</strong> shipping mobile products and
+          <strong>30+ successful app launches</strong> across App Store and Google Play. I build startup MVPs,
+          multi-vendor marketplaces, SaaS/subscription apps, on-demand delivery, education, real estate,
+          health &amp; wellness, and business automation products. Strong across design implementation,
+          enhancements, bug-fixing, Firebase/REST backends, maps &amp; payments, social login, push notifications,
+          in-app purchases, localization, and store deployment. Clients hire me for clean architecture
+          (Bloc, Riverpod, Provider, GetX), reliable communication, and maintainable production delivery.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">What I Build</h2>
+        <div class="hire-grid">
+          <div class="hire-item">Startup MVPs &amp; product validation</div>
+          <div class="hire-item">Marketplace / multi-vendor apps</div>
+          <div class="hire-item">SaaS, billing &amp; subscriptions</div>
+          <div class="hire-item">On-demand delivery &amp; booking</div>
+          <div class="hire-item">Social, community &amp; chat apps</div>
+          <div class="hire-item">App Store &amp; Play Store launches</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">Senior Flutter Developer — Freelance</h3>
+            <span class="job-date">Jul 2023 – Present</span>
+          </div>
+          <p class="job-company">Upwork · Freelancer.com · Direct clients · Remote</p>
+          <ul>
+            <li>Full Flutter product delivery for startups and businesses: greenfield MVPs, feature sprints, Flutter upgrades, and production bug fixes.</li>
+            <li>Firebase (Auth, Firestore, Cloud Functions, FCM, Crashlytics), REST APIs, payments, maps, chat, roles, and multi-app ecosystems.</li>
+            <li>Ship store-ready iOS/Android builds — compliance, performance, crashes, analytics, and ongoing support after launch.</li>
+            <li>Client-facing ownership: scopes, timelines, demos, iteration feedback, and rehire-friendly delivery quality.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">Android + Flutter Developer</h3>
+            <span class="job-date">Apr 2018 – Jun 2023</span>
+          </div>
+          <p class="job-company">Innvente — multi-client product studio</p>
+          <ul>
+            <li>Built and maintained production Android &amp; Flutter apps for booking, social, eCommerce, parking, dialer/VoIP, and field-service domains.</li>
+            <li>Owned full lifecycle: UI from designs, features, enhancements, testing, SDK updates, third-party libraries, and release readiness.</li>
+            <li>Integrated maps/places/polylines, Firebase messaging &amp; chat, SQLite, social logins, in-app purchases, and parallel networking patterns.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">Android Application Developer</h3>
+            <span class="job-date">Oct 2017 – Apr 2018</span>
+          </div>
+          <p class="job-company">GrayStork · earlier: Intern (Iplex) · Intern Android Developer (FHA)</p>
+          <ul>
+            <li>Delivered complete Android cycles — Material Design UI, enhancements, bug fixes, testing, and Google Play publishing foundations.</li>
+            <li>Early product + client collaboration experience that shaped production delivery and communication habits still used today.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Selected Portfolio Projects</h2>
+        <div class="projects">
+          <article class="project">
+            <h3>Sentimeter Node</h3>
+            <div class="tags">Feedback · Flutter · Firebase · Analytics · Google Play</div>
+            <p>CX surveys, live dashboards, and sentiment analytics for collecting and visualizing customer insights.</p>
+          </article>
+          <article class="project">
+            <h3>MLS Connect</h3>
+            <div class="tags">Real Estate · Flutter · REST · Maps · Google Play</div>
+            <p>Agent/buyer property platform with live MLS data sync, filters, and map-based discovery.</p>
+          </article>
+          <article class="project">
+            <h3>Core Direction</h3>
+            <div class="tags">Health · Flutter · Firebase · App Store</div>
+            <p>Wellness product with goals, engagement, and polished iOS-ready interaction design.</p>
+          </article>
+          <article class="project">
+            <h3>edX · Goally</h3>
+            <div class="tags">Education · Video LMS · Kids UX · Flutter</div>
+            <p>Learning and kids-routine experiences with high-engagement content and parent workflows.</p>
+          </article>
+          <article class="project">
+            <h3>Flyereats · Daadi’s Kitchen</h3>
+            <div class="tags">Food Delivery · Multi-app · Firebase · Flutter</div>
+            <p>User, driver, and manager order lifecycle apps with shared core models and real-time states.</p>
+          </article>
+          <article class="project">
+            <h3>Salt · Ktha · Rehab App</h3>
+            <div class="tags">eCommerce · Consumer · Wellness · iOS</div>
+            <p>Brand commerce and rehab journeys with payments-ready flows and store-ready releases.</p>
+          </article>
+        </div>
+        <p class="more-apps">
+          <strong>Earlier production apps:</strong>
+          Wyth car booking · Audio Ebook · MyPractice field services · NewPort Parking · Fotu eCommerce ·
+          Wowitel dialer (VoIP SIP, Firebase chat, IAP subscriptions) · Rope chat redesign · TakeMe rider/driver ·
+          CartoonMania video app · Classified ads — design, features, networking, QA, and store support across the full lifecycle.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Domains &amp; Deliverables</h2>
+        <div class="domains">
+          <div class="domain">Booking &amp; rides</div>
+          <div class="domain">Food delivery</div>
+          <div class="domain">Real estate</div>
+          <div class="domain">eCommerce</div>
+          <div class="domain">Education / LMS</div>
+          <div class="domain">Health &amp; rehab</div>
+          <div class="domain">Social &amp; chat</div>
+          <div class="domain">Business tools</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">How I Work With Clients</h2>
+        <div class="value-grid">
+          <div class="value-item">Scoped milestones, demos, and predictable delivery</div>
+          <div class="value-item">Clean Flutter architecture (not throwaway MVP code)</div>
+          <div class="value-item">Secure Firebase / REST backends and integrations</div>
+          <div class="value-item">App Store &amp; Play Store submission-ready packaging</div>
+          <div class="value-item">Post-launch fixes, upgrades, and feature support</div>
+          <div class="value-item">English-fluent, responsive async communication</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-row">
+          <div>
+            <h3>BS Software Engineering</h3>
+            <p>APCOMS · Affiliated with UET · Software design, QA, project management, testing</p>
+          </div>
+          <div class="meta">CGPA 3.58 / 4.00</div>
+        </div>
+      </section>
+
+      <div class="cta">
+        <p>
+          <strong>Let’s build your next Flutter app</strong>
+          Open for MVPs, rebuilds, upgrades, bug-fix sprints, and long-term product support.
+        </p>
+        <a href="mailto:fksedev@gmail.com">fksedev@gmail.com →</a>
+      </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

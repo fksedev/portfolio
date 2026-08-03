@@ -1,6 +1,9 @@
 # Local Chrome debug profile — browser cache, cookies, and session data
 .vscode/chrome-debug-profile/
 
+# Local client resume PDF (not part of website deploy)
+Faizan_Khaliq_Resume_2026_Client.pdf
+
 # OS
 .DS_Store
 
