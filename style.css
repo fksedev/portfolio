@@ -732,6 +732,33 @@ strong { color: var(--text-heading); font-weight: 600; }
   border-color: var(--border-hover);
   color: var(--accent) !important;
 }
+.app-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+.app-category-testing {
+  color: #fbbf24;
+}
+.case-status {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
 .store-apple:hover { color: var(--flutter-sky) !important; }
 .store-web:hover { color: #a78bfa !important; }
 

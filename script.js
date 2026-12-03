@@ -249,6 +249,124 @@
     }
   });
 
+  // Upwork profile: prefer Freelancer Plus vanity URL, fall back to permanent ID URL.
+  // Both were verified live; vanity needs Plus, stable ID always works.
+  const UPWORK_VANITY = 'https://www.upwork.com/freelancers/faizankhaliq';
+  const UPWORK_STABLE = 'https://www.upwork.com/freelancers/~0139bf00dbe34dcc1f';
+  const UPWORK_CACHE_KEY = 'upworkProfileUrl:v1';
+  const UPWORK_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+  function applyUpworkUrl(url) {
+    document.querySelectorAll('[data-upwork-link]').forEach((link) => {
+      link.href = url;
+      link.dataset.upworkVanity = UPWORK_VANITY;
+      link.dataset.upworkStable = UPWORK_STABLE;
+      link.dataset.upworkResolved = url === UPWORK_VANITY ? 'vanity' : 'stable';
+      link.title =
+        url === UPWORK_VANITY
+          ? 'Upwork custom profile URL (Freelancer Plus)'
+          : 'Upwork permanent profile URL';
+    });
+  }
+
+  function readCachedUpworkUrl() {
+    try {
+      const raw = localStorage.getItem(UPWORK_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.url || !parsed.checkedAt) return null;
+      if (Date.now() - parsed.checkedAt > UPWORK_CACHE_TTL_MS) return null;
+      if (parsed.url !== UPWORK_VANITY && parsed.url !== UPWORK_STABLE) return null;
+      return parsed.url;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function cacheUpworkUrl(url) {
+    try {
+      localStorage.setItem(
+        UPWORK_CACHE_KEY,
+        JSON.stringify({ url, checkedAt: Date.now() })
+      );
+    } catch (_) { /* ignore quota / private mode */ }
+  }
+
+  function looksLikeUpworkProfile(text) {
+    const lower = String(text || '').toLowerCase();
+    if (
+      lower.includes('profile is not available') ||
+      lower.includes('page not found') ||
+      lower.includes('we can\'t find that page')
+    ) {
+      return false;
+    }
+    return (
+      lower.includes('faizan') ||
+      lower.includes('job success') ||
+      lower.includes('top rated') ||
+      lower.includes('freelancer')
+    );
+  }
+
+  async function fetchTextWithTimeout(url, timeoutMs) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        redirect: 'follow',
+        signal: controller.signal,
+      });
+      if (!res.ok) return null;
+      return await res.text();
+    } catch (_) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function probeUpworkUrl(url) {
+    // 1) Direct (usually blocked by Upwork CORS)
+    const direct = await fetchTextWithTimeout(url, 2500);
+    if (direct != null) return looksLikeUpworkProfile(direct);
+
+    // 2) Public text proxy so the portfolio can detect Plus vanity expiry
+    const proxied = await fetchTextWithTimeout(
+      `https://r.jina.ai/http://${url.replace(/^https?:\/\//, '')}`,
+      4500
+    );
+    if (proxied != null) return looksLikeUpworkProfile(proxied);
+
+    return null;
+  }
+
+  async function resolveUpworkProfileUrl() {
+    const cached = readCachedUpworkUrl();
+    applyUpworkUrl(cached || UPWORK_VANITY);
+
+    const vanityOk = await probeUpworkUrl(UPWORK_VANITY);
+    if (vanityOk === true) {
+      cacheUpworkUrl(UPWORK_VANITY);
+      applyUpworkUrl(UPWORK_VANITY);
+      return;
+    }
+    if (vanityOk === false) {
+      cacheUpworkUrl(UPWORK_STABLE);
+      applyUpworkUrl(UPWORK_STABLE);
+      return;
+    }
+
+    // Probe inconclusive (network/CORS): keep preferred vanity; stable remains as data fallback.
+    applyUpworkUrl(cached || UPWORK_VANITY);
+  }
+
+  resolveUpworkProfileUrl();
+
   // Multi-variant app tabs (e.g. Daadi's Kitchen — User / Driver / Manager)
   document.querySelectorAll('[data-app-tabs]').forEach(card => {
     const tabs = card.querySelectorAll('.app-variant-tab');
